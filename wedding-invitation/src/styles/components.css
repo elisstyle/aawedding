@@ -859,35 +859,23 @@
 }
 
 
-/* Плавающий переключатель музыки — оформление из второго сайта. */
+/* Плавающий переключатель музыки: появляется после прокрутки обложки. */
 .vinyl--floating {
-  position: fixed;
-  left: 24px;
-  bottom: 24px;
-  z-index: 60;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--cream);
-  color: var(--pine);
-  box-shadow: 0 5px 22px #10181335;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px) scale(.92);
-  transition: opacity .25s ease, transform .25s ease, visibility .25s;
-  animation: none !important;
+  position:fixed; left:24px; bottom:24px; z-index:60;
+  width:48px; height:48px; padding:0; border:0; border-radius:50%;
+  display:grid; place-items:center; background:var(--cream); color:var(--pine);
+  box-shadow:0 5px 22px #10181335; opacity:0; visibility:hidden;
+  transform:translateY(8px) scale(.92);
+  transition:opacity .25s ease, transform .25s ease, visibility .25s;
+  animation:none!important;
 }
-.vinyl--floating.is-visible { opacity: 1; visibility: visible; transform: none; }
-.vinyl--floating .vinyl__disc { width: 38px; height: 38px; }
-.vinyl--floating .vinyl__label { font-size: 13px; }
-.vinyl--floating.is-playing .vinyl__disc { animation: spin 2.2s linear infinite; }
-@media (max-width: 640px) {
-  .vinyl--floating { left: 10px; bottom: 12px; width: 30px; height: 30px; }
-  .vinyl--floating .vinyl__disc { width: 24px; height: 24px; }
-  .vinyl--floating .vinyl__label { font-size: 9px; }
-  .vinyl--floating .vinyl__disc i { width: 5px; height: 5px; }
+.vinyl--floating.is-visible { opacity:1; visibility:visible; transform:none; }
+.vinyl--floating .vinyl__disc { width:38px; height:38px; }
+.vinyl--floating .vinyl__label { font-size:13px; }
+.vinyl--floating.is-playing .vinyl__disc { animation:spin 2.2s linear infinite; }
+@media(max-width:640px) {
+  .vinyl--floating { left:10px; bottom:12px; width:30px; height:30px; }
+  .vinyl--floating .vinyl__disc { width:24px; height:24px; }
+  .vinyl--floating .vinyl__label { font-size:9px; }
+  .vinyl--floating .vinyl__disc i { width:5px; height:5px; }
 }
