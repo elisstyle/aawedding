@@ -92,6 +92,7 @@ const drinks = [
   <div class="final-marquee final-marquee--reverse"><div class="final-marquee__track"><span>I LOVE YOU · I LOVE YOU · I LOVE YOU · </span><span>I LOVE YOU · I LOVE YOU · I LOVE YOU · </span></div></div>
 </div><div class="final-photo"><img src={`${asset('images/final.webp')}`} alt="Александр и Алиса" loading="lazy" /></div><p class="eyebrow">13 ФЕВРАЛЯ 2027 · САНКТ-ПЕТЕРБУРГ</p><h2>До встречи!</h2><p class="final-monogram">A&amp;A</p><div class="final-countdown reveal" data-countdown={wedding.eventStart}><span data-days>00</span> ДНЕЙ <span data-hours>00</span> ЧАСОВ <span data-minutes>00</span> МИНУТ</div></section>
   </main>
+  <button class="vinyl vinyl--floating" type="button" data-vinyl-floating aria-label="Включить музыку" aria-pressed="false"><span class="vinyl__disc"><i></i></span><span class="vinyl__label">♫</span></button>
   <div class="lightbox" data-lightbox aria-hidden="true"><button type="button" data-lightbox-close aria-label="Закрыть">×</button><img alt="Увеличенная фотография" /></div>
   
   <script>
@@ -104,22 +105,33 @@ const drinks = [
     });
     updateCountdowns(); window.setInterval(updateCountdowns, 1000);
 
-    const vinyl = document.querySelector('[data-vinyl]');
+    const vinylButtons = [...document.querySelectorAll('[data-vinyl], [data-vinyl-floating]')];
     const audio = document.querySelector('[data-wedding-audio]');
+    const floatingVinyl = document.querySelector('[data-vinyl-floating]');
+    const cover = document.querySelector('.cover');
     const setMusicState = (playing) => {
-      vinyl?.classList.toggle('is-playing', playing);
-      vinyl?.setAttribute('aria-pressed', String(playing));
-      vinyl?.setAttribute('aria-label', playing ? 'Остановить музыку' : 'Включить музыку');
+      vinylButtons.forEach((button) => {
+        button.classList.toggle('is-playing', playing);
+        button.setAttribute('aria-pressed', String(playing));
+        button.setAttribute('aria-label', playing ? 'Остановить музыку' : 'Включить музыку');
+      });
       const caption = document.querySelector('.vinyl-caption');
       if (caption) caption.textContent = playing ? 'Нажмите, чтобы остановить музыку' : 'Нажмите, чтобы включить музыку';
     };
-    vinyl?.addEventListener('click', async () => {
+    const toggleMusic = async () => {
       if (!audio) return;
       if (audio.paused) { try { await audio.play(); setMusicState(true); } catch { setMusicState(false); } }
       else { audio.pause(); setMusicState(false); }
-    });
+    };
+    vinylButtons.forEach((button) => button.addEventListener('click', toggleMusic));
     audio?.addEventListener('pause', () => setMusicState(false));
     audio?.addEventListener('play', () => setMusicState(true));
+    if (floatingVinyl && cover) {
+      const coverObserver = new IntersectionObserver(([entry]) => {
+        floatingVinyl.classList.toggle('is-visible', !entry.isIntersecting);
+      }, { threshold: 0.02 });
+      coverObserver.observe(cover);
+    }
 
     const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
       entry.target.classList.toggle('is-visible', entry.isIntersecting);
