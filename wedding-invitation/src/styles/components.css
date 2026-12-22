@@ -212,7 +212,7 @@
  .video-gallery{grid-template-columns:1fr;gap:34px}
  .video-card--proposal video{aspect-ratio:16/9}
  .video-card--invitation{width:min(72%,320px);margin:0 auto}
- .video-card--invitation video{aspect-ratio:9/16;max-height:520px}
+ .video-card--invitation video{aspect-ratio:16/9;max-height:520px}
  .final-marquees{gap:17px;padding-top:20px}
  .final-marquee{font-size:clamp(1.5rem,7vw,2.4rem)}
  .final-photo{margin-top:145px}
