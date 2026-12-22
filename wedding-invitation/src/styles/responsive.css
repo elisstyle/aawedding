@@ -19,3 +19,41 @@
     margin-right: 0;
   }
 }
+
+
+/* Точечная настройка видеоблока: равные горизонтальные плееры на ПК,
+   один плеер в строке на мобильных. Остальные стили сайта не меняются. */
+.video-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 45px);
+}
+
+.video-card,
+.video-card--invitation {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.video-card video,
+.video-card iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .video-gallery {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .video-card--invitation {
+    width: 100%;
+    max-width: none;
+  }
+}
