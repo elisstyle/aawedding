@@ -60,3 +60,42 @@
 .reveal:not(.is-visible){opacity:0;transform:translateY(22px)}
 .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:900px){.cover h1{font-size:clamp(2.8rem,5.2vw,4.3rem)}.photo-slot--intro,.photo-slot--calendar,.photo-slot--facts{width:76px}.timeline-item{grid-template-columns:42px 1px 88px 38px minmax(0,1fr);gap:13px}.timeline-item:before{left:49px}.timeline-icon{width:42px;height:42px}.timeline-dot{width:38px;height:38px}}
+/* Два одинаковых видеоплеера на десктопе */
+.video-gallery,
+.video-layout {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 30px !important;
+  align-items: start !important;
+}
+
+.video-card,
+.video-layout > * {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.video-card video,
+.video-card iframe,
+.video-layout video,
+.video-layout iframe,
+.video-poster {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover;
+  box-sizing: border-box;
+}
+
+/* Одна колонка на мобильных */
+@media (max-width: 640px) {
+  .video-gallery,
+  .video-layout {
+    grid-template-columns: 1fr !important;
+    gap: 34px !important;
+  }
+}
